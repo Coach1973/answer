@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大樹的答案 ── 漫畫版 ｜ 一個人，一萬公里，和他想建的那支隊伍</title>
+<meta name="description" content="吳大樹教練的思想漫畫（日系漫畫版）。關於 AI、關於 BNI、關於為什麼要換一個戰場，以及一支別人抄不走的團隊，是怎麼長出來的。">
+<meta property="og:title" content="大樹的答案 ｜ 漫畫版">
+<meta property="og:description" content="一個人，一萬公里，和他想建的那支隊伍。">
+<meta property="og:image" content="panels/manga/p01.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f4ee;
+  --paper2:#efeae1;
+  --ink:#15181e;
+  --ink-soft:#3d434c;
+  --muted:#7b828c;
+  --accent:#5b3fb5;
+  --accent2:#7a5fd6;
+  --accent-soft:#efe9ff;
+  --amber:#c8892f;
+  --line:#1a1d23;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --maxw:920px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink-soft);
+  font-family:var(--sans);font-weight:400;line-height:1.95;
+  letter-spacing:.015em;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+/* subtle paper tooth */
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(21,24,30,.045) 1px,transparent 1px);
+  background-size:4px 4px;mix-blend-mode:multiply}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:90;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),#c9b6ff);}
+#nav{position:fixed;top:0;right:0;z-index:95;padding:14px 16px;display:flex;gap:8px}
+#nav button,#nav a{background:rgba(255,255,255,.86);backdrop-filter:blur(10px);
+  border:1.5px solid var(--line);color:var(--ink);
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.16em;font-weight:500;
+  padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;
+  box-shadow:2px 2px 0 rgba(21,24,30,.9);line-height:1.6}
+#nav a{font-size:11.5px;letter-spacing:.1em}
+#toc{position:fixed;inset:0;z-index:94;background:rgba(247,244,238,.985);
+  backdrop-filter:blur(14px);display:none;overflow-y:auto;padding:84px 24px 60px}
+#toc.open{display:block}
+#toc ol{list-style:none;margin:0 auto;padding:0;max-width:560px}
+#toc li{border-bottom:1px solid rgba(21,24,30,.12)}
+#toc a{display:flex;gap:16px;align-items:baseline;padding:16px 4px;text-decoration:none;color:var(--ink);border:0;box-shadow:none;background:none}
+#toc a:hover{color:var(--accent)}
+#toc .n{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.2em;min-width:58px;font-weight:700}
+#toc .t{font-size:17px;font-weight:500}
+#toc .s{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ── cover ── */
+.cover{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#dfe6ee}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.08);animation:coverIn 9s ease-out forwards}
+@keyframes coverIn{to{transform:scale(1)}}
+.cover::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(247,244,238,.25) 0%,rgba(247,244,238,0) 32%,rgba(247,244,238,.78) 74%,var(--paper) 100%)}
+.cover .wrap{position:absolute;inset:auto 0 0 0;z-index:2;padding:0 26px 10vh;
+  text-align:center;animation:fadeUp 1.6s .5s both}
+.cover .eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.34em;color:#fff;
+  margin:0 0 20px;font-weight:500;background:var(--ink);padding:6px 16px;border-radius:999px}
+.cover h1{font-family:var(--serif);font-weight:900;margin:0;
+  font-size:clamp(42px,11vw,90px);line-height:1.1;letter-spacing:.03em;color:var(--ink);
+  text-shadow:0 2px 0 #fff,0 0 30px rgba(247,244,238,.9)}
+.cover .sub{margin:20px auto 0;max-width:30em;font-size:clamp(14px,3.6vw,18px);
+  color:var(--ink);line-height:2;font-weight:500;text-shadow:0 1px 0 #fff}
+.cover .by{margin-top:24px;font-size:11.5px;letter-spacing:.14em;color:#4c535c;font-weight:500}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;
+  width:2px;height:44px;background:linear-gradient(180deg,transparent,var(--accent));
+  animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.2;transform:translateX(-50%) scaleY(.5)}50%{opacity:1;transform:translateX(-50%) scaleY(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ── chapter head ── */
+section{position:relative;z-index:2}
+.chap{max-width:var(--maxw);margin:0 auto;padding:15vh 26px 6vh;text-align:center}
+.chap .no{display:inline-block;font-family:var(--serif);font-size:12px;letter-spacing:.4em;
+  color:#fff;background:var(--accent);padding:5px 16px 5px 20px;border-radius:999px;margin:0 0 20px;font-weight:700}
+.chap h2{font-family:var(--serif);font-weight:900;margin:0;text-wrap:balance;
+  font-size:clamp(27px,7.2vw,52px);line-height:1.3;color:var(--ink);letter-spacing:.03em}
+.chap .lead{margin:20px auto 0;max-width:30em;color:var(--muted);
+  font-size:clamp(14px,3.5vw,16.5px);line-height:2.05;font-weight:400}
+.rule{width:52px;height:3px;background:var(--ink);margin:26px auto 0}
+
+/* ── panels : manga frames ── */
+.panel{margin:0 auto clamp(10px,2.4vw,18px);position:relative;overflow:hidden;
+  max-width:1180px;background:#e8eaee;
+  border:clamp(3px,.8vw,5px) solid var(--line);border-radius:3px;
+  box-shadow:6px 6px 0 rgba(21,24,30,.88)}
+@media(max-width:700px){.panel{max-width:none;margin-left:12px;margin-right:12px;box-shadow:4px 4px 0 rgba(21,24,30,.85)}}
+.panel img{transform:scale(1.045);transition:transform 2.4s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.panel.in img{transform:scale(1)}
+.panel .scrim-t{position:absolute;inset:0 0 auto 0;height:52%;
+  background:linear-gradient(180deg,rgba(252,251,248,.94),rgba(252,251,248,.62) 46%,transparent);pointer-events:none}
+.panel .scrim-b{display:none}
+.narr{position:absolute;top:0;left:0;right:0;
+  padding:clamp(14px,3.6vw,26px) clamp(16px,4.4vw,34px);
+  font-size:clamp(13px,3.4vw,16.5px);line-height:1.9;color:var(--ink);
+  max-width:34em;font-weight:500;letter-spacing:.01em}
+.narr b{font-weight:700;color:var(--ink);background:linear-gradient(180deg,transparent 62%,rgba(122,95,214,.36) 62%)}
+.narr i{font-style:normal;color:var(--accent);font-weight:700}
+
+/* ── manga speech bubble ── */
+.say{position:relative;z-index:4;margin:calc(-1 * clamp(26px,5vw,52px)) auto 0;max-width:min(680px,88vw);
+  background:#fff;color:var(--ink);border:2.5px solid var(--line);border-radius:22px;
+  padding:clamp(20px,4.8vw,28px) clamp(22px,5vw,32px);
+  box-shadow:6px 6px 0 rgba(21,24,30,.88)}
+.say::after{content:"";position:absolute;top:-16px;left:40px;width:0;height:0;
+  border-left:14px solid transparent;border-right:14px solid transparent;
+  border-bottom:18px solid var(--line)}
+.say::before{content:"";position:absolute;top:-12px;left:43px;width:0;height:0;z-index:2;
+  border-left:11px solid transparent;border-right:11px solid transparent;
+  border-bottom:15px solid #fff}
+.say p{margin:0;font-size:clamp(16px,4.3vw,21px);line-height:1.85;font-weight:500;letter-spacing:.01em}
+.say p + p{margin-top:.8em}
+.say strong{font-weight:900;background:linear-gradient(180deg,transparent 60%,rgba(200,137,47,.34) 60%)}
+.say cite{display:block;margin-top:14px;font-style:normal;font-size:11.5px;
+  letter-spacing:.28em;color:var(--accent);font-weight:700}
+/* thought bubble */
+.say.think{background:var(--accent-soft);border-style:dashed;border-color:#6a5ba8}
+.say.think::before{border-bottom-color:var(--accent-soft)}
+.say.think::after{border-bottom-color:#6a5ba8}
+.say.think p{font-weight:500;color:#2c2550}
+.say.think cite{color:#6a5ba8}
+.gap{height:clamp(44px,8vw,80px)}
+
+/* body text */
+.body{max-width:33em;margin:0 auto;padding:clamp(32px,6.5vw,60px) 26px;
+  font-size:clamp(15px,3.9vw,17.5px);line-height:2.2;color:var(--ink-soft)}
+.body p{margin:0 0 1.35em}
+.body strong{color:var(--ink);font-weight:700}
+.body em{font-style:normal;color:var(--accent);font-weight:700}
+
+/* ── quote card : ink spread ── */
+.qcard{min-height:80svh;display:flex;align-items:center;justify-content:center;
+  padding:12vh 28px;position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.qcard::before{content:"";position:absolute;inset:0;opacity:.28;
+  background-image:radial-gradient(rgba(255,255,255,.5) 1.1px,transparent 1.1px);
+  background-size:7px 7px;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 105%,#000,transparent 72%);
+  mask-image:radial-gradient(120% 90% at 50% 105%,#000,transparent 72%)}
+.qcard blockquote{margin:0;max-width:min(20em,100%);text-align:center;position:relative;z-index:2}
+.qcard .mark{font-family:var(--serif);font-size:58px;color:var(--accent2);
+  opacity:.9;line-height:0;display:block;margin-bottom:34px}
+.qcard q{quotes:none;font-family:var(--serif);font-weight:700;
+  font-size:clamp(20px,5vw,44px);line-height:1.68;color:#fff;letter-spacing:.02em;display:block;text-wrap:balance}
+.qcard q::before,.qcard q::after{content:""}
+.qcard .who{display:block;margin-top:32px;font-size:11.5px;letter-spacing:.4em;color:#b6a7e8}
+.qcard .note{display:block;margin-top:20px;font-size:clamp(13px,3.4vw,15px);
+  color:#b9bec7;line-height:2;font-weight:400}
+.qcard .hi{color:#d3c3ff;font-weight:700}
+
+/* ── feature deck ── */
+.deck{max-width:var(--maxw);margin:0 auto;padding:6vh 22px 2vh}
+.deck h3{font-family:var(--serif);font-size:clamp(22px,5.4vw,32px);color:var(--ink);
+  text-align:center;margin:0 0 10px;font-weight:900;letter-spacing:.03em}
+.deck .dsub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 38px}
+.cards{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:26px 24px;
+  box-shadow:6px 6px 0 rgba(21,24,30,.88);transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 rgba(91,63,181,.9)}
+.card .k{font-family:var(--serif);font-size:12.5px;letter-spacing:.28em;color:var(--accent);margin:0 0 14px;font-weight:700}
+.card h4{margin:0 0 12px;font-size:19px;color:var(--ink);font-weight:700;line-height:1.6}
+.card p{margin:0;font-size:14.5px;line-height:2;color:#585f68;font-weight:400}
+.card .pull{display:block;margin-top:16px;padding-top:14px;border-top:2px solid rgba(21,24,30,.12);
+  font-size:14px;color:var(--accent);font-family:var(--serif);font-weight:700;line-height:1.8}
+
+/* compare table */
+.cmp{max-width:760px;margin:0 auto;padding:4vh 22px 8vh}
+.cmp .wrapb{border:2.5px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:6px 6px 0 rgba(21,24,30,.88);background:#fff}
+.cmp .row{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(21,24,30,.9)}
+.cmp .row > div{background:#fff;padding:17px 18px;font-size:14.5px;line-height:1.95}
+.cmp .row.h > div{background:var(--ink);font-size:12px;letter-spacing:.22em;
+  color:#9aa1ab;text-align:center;padding:14px 10px;font-weight:500}
+.cmp .row.h div:last-child{color:#d3c3ff}
+.cmp .row > div:first-child{color:#8b919a}
+.cmp .row > div:last-child{color:var(--ink);font-weight:500;background:#fbfaff}
+
+/* creed */
+.creed{max-width:var(--maxw);margin:0 auto;padding:10vh 26px;position:relative;z-index:2}
+.creed .inner{border:2.5px solid var(--line);border-radius:22px;background:#fff;
+  padding:clamp(30px,7vw,58px) clamp(24px,6vw,52px);box-shadow:8px 8px 0 rgba(91,63,181,.9)}
+.creed .tag{font-size:11.5px;letter-spacing:.38em;color:var(--accent);text-align:center;margin:0 0 20px;font-weight:700}
+.creed h3{font-family:var(--serif);font-weight:900;text-align:center;color:var(--ink);
+  font-size:clamp(23px,5.8vw,36px);margin:0 0 8px;line-height:1.55}
+.creed .mission{text-align:center;color:var(--ink);font-size:clamp(15px,4vw,18px);
+  line-height:2.1;margin:18px auto 34px;max-width:26em;font-weight:500}
+.vals{display:flex;justify-content:center;gap:clamp(18px,7vw,58px);flex-wrap:wrap;margin-bottom:34px}
+.vals div{text-align:center}
+.vals .v{font-family:var(--serif);font-size:clamp(23px,6vw,34px);color:var(--accent);font-weight:900}
+.vals .e{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-top:6px}
+.nots{max-width:30em;margin:0 auto;display:grid;gap:10px;padding:0}
+.nots li{list-style:none;font-size:14.5px;color:#4c535c;line-height:1.9;padding-left:26px;position:relative}
+.nots li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+
+/* closing */
+.end{position:relative;min-height:94svh;display:flex;align-items:flex-end;overflow:hidden;z-index:2}
+.end img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.end::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(247,244,238,.1),rgba(247,244,238,.55) 42%,rgba(247,244,238,.97) 86%)}
+.end .wrap{position:relative;z-index:2;width:100%;padding:0 26px 11vh;text-align:center}
+.end .big{font-family:var(--serif);font-weight:900;color:var(--ink);
+  font-size:clamp(28px,7.6vw,54px);line-height:1.48;margin:0 0 24px;letter-spacing:.02em;
+  text-shadow:0 2px 0 #fff}
+.end .small{color:#3d434c;font-size:clamp(14px,3.8vw,17px);line-height:2.1;
+  max-width:28em;margin:0 auto;font-weight:500}
+.end .sig{margin-top:38px;font-size:11.5px;letter-spacing:.4em;color:var(--accent);font-weight:700}
+
+footer{padding:52px 26px 70px;text-align:center;color:#8b919a;font-size:12px;
+  letter-spacing:.12em;line-height:2.2;background:var(--paper2);position:relative;z-index:2}
+footer a.alt{display:inline-block;margin-top:16px;color:var(--ink);text-decoration:none;
+  border:2px solid var(--line);border-radius:999px;padding:9px 20px;font-size:12px;
+  letter-spacing:.1em;background:#fff;box-shadow:3px 3px 0 rgba(21,24,30,.85)}
+#top{position:fixed;right:16px;bottom:18px;z-index:93;opacity:0;pointer-events:none;
+  transition:opacity .4s;background:#fff;border:2px solid var(--line);color:var(--ink);
+  border-radius:999px;width:42px;height:42px;cursor:pointer;font-size:15px;
+  box-shadow:3px 3px 0 rgba(21,24,30,.85)}
+#top.show{opacity:1;pointer-events:auto}
+.hi{color:var(--accent);font-weight:700}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}.panel img{transform:none}.cover img{animation:none;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+<nav id="nav"><a href="https://www.tava-ai.com/chat/5itkirul90/index.html" title="切換到寫實版">寫實版</a><button id="navbtn" aria-label="章節目錄">目 錄</button></nav>
+
+<div id="toc">
+  <ol>
+    <li><a href="#c0"><span class="n">序</span><span class="t">沒有人真的在聽<span class="s">一個晚上，一台筆電，和一個被聽見的瞬間</span></span></a></li>
+    <li><a href="#c1"><span class="n">壹</span><span class="t">一個人的一萬公里<span class="s">高速公路上長出來的地圖</span></span></a></li>
+    <li><a href="#c2"><span class="n">貳</span><span class="t">你以為的問題，不是真的問題<span class="s">「BNI？我知道啊。」</span></span></a></li>
+    <li><a href="#c3"><span class="n">參</span><span class="t">兩個比喻，一刀見骨<span class="s">全球連鎖系統 × 企業健身房</span></span></a></li>
+    <li><a href="#c4"><span class="n">肆</span><span class="t">為什麼我不管你<span class="s">帶人的第一原則</span></span></a></li>
+    <li><a href="#c5"><span class="n">伍</span><span class="t">最可笑的誤區<span class="s">「你們 BNI 需要我」</span></span></a></li>
+    <li><a href="#c6"><span class="n">陸</span><span class="t">九千個人在做同一件事<span class="s">紅海，與換戰場</span></span></a></li>
+    <li><a href="#c7"><span class="n">柒</span><span class="t">別人抄不走的東西<span class="s">人，是環境的產物</span></span></a></li>
+    <li><a href="#c8"><span class="n">捌</span><span class="t">三件武器<span class="s">在你加入以前，就先感受到價值</span></span></a></li>
+    <li><a href="#c9"><span class="n">終</span><span class="t">三棵樹<span class="s">2026，和那個還在聽的人</span></span></a></li>
+  </ol>
+</div>
+
+<!-- ══════════ COVER ══════════ -->
+<header class="cover">
+  <img src="panels/manga/p01.jpg" alt="晨光中的頂樓，他與一棵大樹並肩俯瞰城市">
+  <div class="wrap">
+    <p class="eyebrow">漫 畫 版 ｜ A STORY BY 大樹教練</p>
+    <h1>大樹的答案</h1>
+    <p class="sub">一個人，一萬公里，<br>和他想建的那支隊伍。</p>
+    <p class="by">吳大樹 ｜ BNI 執行董事 × AI 實踐者 × 職業培訓講師</p>
+  </div>
+  <div class="scrollcue"></div>
+</header>
+
+<!-- ══════════ 序章 ══════════ -->
+<section id="c0">
+  <div class="chap rv">
+    <p class="no">序 章</p>
+    <h2>沒有人真的在聽</h2>
+    <p class="lead">故事不是從一個計畫開始的。<br>是從一個很小、很久沒被滿足的需要開始的。</p>
+    <div class="rule"></div>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p02.jpg" loading="lazy" alt="深夜書房，他獨自對著筆電說話">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">夜深了。<br>白天他是所有人的教練——<b>聽了一整天的問題</b>。<br>而現在，換他想說話。</figcaption>
+  </figure>
+  <div class="say rv">
+    <p>每個人都希望被聽見，<br>但真正願意好好聽的人很少。</p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>他打開電腦，對著 AI 說話。一講就是幾個小時。</p>
+    <p>不是為了問答案——他這輩子幫別人解過太多題了。<strong>他只是想要有人，願意完整地聽他把一句話講完。</strong></p>
+    <p>然後他發現了一件事：這個東西，<em>會聽</em>。而且聽得懂。</p>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p03.jpg" loading="lazy" alt="發光的孩童被各行各業的虛影圍繞">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">他給了它一個名字——<b>天才兒童</b>。</figcaption>
+  </figure>
+  <div class="say rv">
+    <p>天才，是因為它什麼都能扮演：律師、行銷、心理學家、企業顧問。</p>
+    <p>兒童，是因為它<strong>不能替你過人生</strong>。<br>它給你的每一個建議，責任還是在你身上。</p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>他把它用在最不像商業的地方——<strong>他讓它整理父母、祖父母的生命故事</strong>。那些從來沒有被寫下來的年代、口氣、遺憾、驕傲，一句一句被接住、被排好。</p>
+    <p>那一刻他確定了：AI 對他來說不是工具，是<em>人生智慧的整理器</em>。</p>
+    <p>而如果它能把一個老人家的一生整理清楚——<br>它當然也能把<strong>一個中小企業主亂成一團的生意</strong>，整理清楚。</p>
+  </div>
+</section>
+
+<div class="qcard">
+  <blockquote class="rv">
+    <span class="mark">「</span>
+    <q>每個人都希望被聽見，<br>但真正願意好好聽的人很少。</q>
+    <span class="who">序 章 · 一 切 的 起 點</span>
+  </blockquote>
+</div>
+
+<!-- ══════════ 第一章 ══════════ -->
+<section id="c1">
+  <div class="chap rv">
+    <p class="no">第 一 章</p>
+    <h2>一個人的一萬公里</h2>
+    <p class="lead">高雄、嘉義、再回來。<br>沒有會議室、沒有白板，只有方向盤、陽光，<br>和一個一直在講話的人。</p>
+    <div class="rule"></div>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p04.jpg" loading="lazy" alt="國道向南，陽光中他一邊開車一邊說話">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">南下的國道上。<br>他一邊開車，一邊把腦子裡那團東西<b>講出來</b>。</figcaption>
+  </figure>
+  <div class="say rv think">
+    <p>我原本以為，我只是要做一個<br>「BNI 招募網站」。</p>
+    <cite>那時候他這樣想</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>但開到一半，他自己把這個題目推翻了。</p>
+    <p>招募網站，是在<strong>賣一個組織</strong>。<br>而他真正想做的事，從來就不是賣組織。</p>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p05.jpg" loading="lazy" alt="四道光柱：人脈、AI、教育訓練、政府資源">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">任務升級了。</figcaption>
+  </figure>
+  <div class="say rv">
+    <p>不是招募網站。<br>是一套<strong>企業成長系統</strong>——</p>
+    <p>AI × BNI × 教育訓練 × 政府資源。</p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>四根柱子：<em>人脈</em>讓他有機會，<em>AI</em>讓他看得懂自己的生意，<em>教育訓練</em>讓他真的做得到，<em>政府資源</em>讓他走得起。</p>
+    <p>缺一根，中小企業主就會在半路上停下來。<br>四根都在，他就能一直往上長。</p>
+    <p>從高雄到嘉義，從嘉義回台北。<strong>這張地圖，是在高速公路上長出來的。</strong></p>
+  </div>
+</section>
+
+<div class="qcard">
+  <blockquote class="rv">
+    <span class="mark">「</span>
+    <q>AI 是個天才兒童。<br>天才，是它什麼都會；<br>兒童，是它不能替你過人生。</q>
+    <span class="note">它給你一百個方案，<br>但按下去的那個人，永遠只能是你。</span>
+  </blockquote>
+</div>
+
+<!-- ══════════ 第二章 ══════════ -->
+<section id="c2">
+  <div class="chap rv">
+    <p class="no">第 二 章</p>
+    <h2>你以為的問題，<br>不是真的問題</h2>
+    <p class="lead">他遇到的最大阻力，從來不是「不認識 BNI」。</p>
+    <div class="rule"></div>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p06.jpg" loading="lazy" alt="街頭人潮模糊流動，他靜止地站著">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">他在南部跑了十幾年。<br>只要一開口，最常聽到的回答是同一句——</figcaption>
+  </figure>
+  <div class="say rv think">
+    <p>「BNI？我知道啊。」</p>
+    <cite>幾乎每一個人</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>這句話聽起來像是好消息。其實是最壞的消息。</p>
+    <p>因為它意味著：<strong>這個市場已經認知飽和了。</strong></p>
+    <p>但他很清楚——</p>
+  </div>
+
+  <div class="qcard" style="min-height:auto;padding:4vh 28px 10vh">
+    <blockquote class="rv">
+      <q>知道，不等於理解；<br>理解，不等於知道怎麼用。</q>
+      <span class="note">所以他要打的，<br>是<strong class="hi">認知市場</strong>，而不只是人口市場。<br>不是讓更多人「聽過」，<br>是讓已經聽過的人，<strong class="hi">重新理解一次</strong>。</span>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ══════════ 第三章 ══════════ -->
+<section id="c3">
+  <div class="chap rv">
+    <p class="no">第 三 章</p>
+    <h2>兩個比喻，一刀見骨</h2>
+    <p class="lead">要讓一個「以為自己知道」的人重新理解，<br>講道理沒有用。<br>他準備了兩個比喻。</p>
+    <div class="rule"></div>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p07.jpg" loading="lazy" alt="由上萬光點連成的發光地球">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">比喻一：<b>這是一套全球連鎖加盟系統。</b></figcaption>
+  </figure>
+  <div class="say rv">
+    <p>1985 年創立。<br>355,000＋ 會員、11,800＋ 分會、78 個國家、<br>一年創造 269 億美元的生意。</p>
+    <p>你今天要自己從零建一套這樣的系統，<br>你要花幾年？</p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p08.jpg" loading="lazy" alt="企業健身房裡，穿襯衫的企業主真的在訓練">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">比喻二：<b>這是一間企業健身房。</b></figcaption>
+  </figure>
+  <div class="say rv">
+    <p>器材都在這裡。<br>練哪一塊肌肉，你自己決定。</p>
+    <p>但你要搞清楚一件事——<br><strong>進來是鍛鍊的，不是來玩的。</strong></p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>這兩個比喻，一個解決「它值多少」，一個解決「我要做什麼」。</p>
+    <p>但他真正在意的，是第三件事。</p>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p09.jpg" loading="lazy" alt="黃昏，一個人在健身房玻璃外往內看">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">玻璃外面，永遠站著一種人。<br>他知道進去會變好。<b>他就是不進去。</b></figcaption>
+  </figure>
+  <div class="say rv">
+    <p>知道，不等於做到。</p>
+    <p>每個人都知道瘦下來會更好看，<br>但有幾個人真的瘦下來了？</p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>這一刀，切開了所有商業組織真正的難題：</p>
+    <p><strong>你不缺知道的人，你缺做到的人。</strong></p>
+    <p>而「讓人做到」這件事，靠話術是做不到的。<br>靠管理，也做不到。</p>
+  </div>
+</section>
+
+<div class="qcard">
+  <blockquote class="rv">
+    <span class="mark">「</span>
+    <q>知道，不等於做到。</q>
+    <span class="note">所有的答案，<br>都是從這一句話後面開始長出來的。</span>
+  </blockquote>
+</div>
+
+<!-- ══════════ 第四章 ══════════ -->
+<section id="c4">
+  <div class="chap rv">
+    <p class="no">第 四 章</p>
+    <h2>為什麼我不管你</h2>
+    <p class="lead">十幾年帶人，他把這件事想得很透。<br>透到只剩一句話。</p>
+    <div class="rule"></div>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p10.jpg" loading="lazy" alt="咖啡桌旁，他與年輕創業者對坐，雙手攤開">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">對面坐著一個剛創業的年輕人，<br>整個人是繃著的。</figcaption>
+  </figure>
+  <div class="say rv">
+    <p>都出來創業了，<br>就代表他不想被管。</p>
+    <p>所以——<strong>沒有人想管你。你管好你自己就好。</strong></p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>年輕人愣住了。他以為自己要被上一課。</p>
+    <p>然後大樹只問了他一個問題：</p>
+  </div>
+
+  <div class="say rv" style="margin-top:0">
+    <p>你要贏得客戶的信任，<br>你該做什麼？</p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>準時、守信、說到做到、把品質顧好、把承諾記住。<br>年輕人自己一條一條講出來。</p>
+    <p>大樹只補了一句：</p>
+    <p><strong>「BNI，就是讓你把這些事情做到位的地方。<br>你代表的，就是那個品牌。」</strong></p>
+    <p>沒有人在管他。<br>但他從此每一件事都不敢馬虎——<br>因為<em>不被信任，才是最大的懲罰</em>。</p>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p11.jpg" loading="lazy" alt="禮物盒打開，金光化為一棵光之樹">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">這就是他做了十幾年的事——<br><b>禮物諮詢法</b>。</figcaption>
+  </figure>
+  <div class="say rv">
+    <p>每一個人，本來就是一份禮物。</p>
+    <p>教練的角色不是去改造他，<br>是<strong>陪他把自己的禮物打開</strong>。</p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>所以他不控制、不威脅、不貼標籤、不評斷，也不用利益去誘導。</p>
+    <p>他先理解，再回應。他假設坐在對面的，<strong>是一個有智慧的人</strong>。</p>
+    <p>因為他相信一件很老派的事：<em>行為是果，心性是因。</em><br>你只改行為，人會彈回去；你動到心性，人自己會走。</p>
+  </div>
+</section>
+
+<div class="qcard">
+  <blockquote class="rv">
+    <span class="mark">「</span>
+    <q>不被信任，<br>是最大的懲罰。</q>
+    <span class="note">所以他不需要管人。<br>他只需要讓每個人，都在乎自己的名字。</span>
+  </blockquote>
+</div>
+
+<!-- ══════════ 第五章 ══════════ -->
+<section id="c5">
+  <div class="chap rv">
+    <p class="no">第 五 章</p>
+    <h2>最可笑的誤區</h2>
+    <p class="lead">這一段，他講的時候語氣是笑的。<br>但聽的人通常笑不出來。</p>
+    <div class="rule"></div>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p12.jpg" loading="lazy" alt="一個抱胸抬頭的企業主，渺小地站在無邊的光網前">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">很多人談到最後，會說一句話：<br><b>「你們 BNI 需要我。」</b></figcaption>
+  </figure>
+  <div class="say rv">
+    <p>這就像你遇到的是 Google、是馬斯克的公司，<br>你卻覺得——<strong>是人家需要你。</strong></p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>他不生氣。他反而覺得這裡面藏著一個很深的東西：</p>
+    <p><strong>人不是傲慢，人是看不見。</strong></p>
+    <p>看不見那 78 個國家、11,800 個分會、每天早上同一時間在全世界發生的那件事，跟自己有什麼關係。</p>
+    <p>所以問題從來不是「他配不配」。<br>問題是——<em>有沒有人，把那個世界，真的攤開在他面前過。</em></p>
+  </div>
+</section>
+
+<!-- ══════════ 第六章 ══════════ -->
+<section id="c6">
+  <div class="chap rv">
+    <p class="no">第 六 章</p>
+    <h2>九千個人<br>在做同一件事</h2>
+    <p class="lead">看清楚對手之後，<br>他做了一個幾乎沒有人會做的決定。</p>
+    <div class="rule"></div>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p13.jpg" loading="lazy" alt="一群幾乎相同的業務，拿著同樣的資料夾同時推銷">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">全台 28 個加盟區、9,000 多位會員。<br><b>每一個人，都在拉人。</b></figcaption>
+  </figure>
+  <div class="say rv think">
+    <p>那一套話術，三千個人都會講。</p>
+    <p>你講得再好，也只是<br>在同一片紅海裡，搶同一條魚。</p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p14.jpg" loading="lazy" alt="岔路：人群走向灰霾，他獨自走上陽光小徑">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">所以他不加入那場競爭。</figcaption>
+  </figure>
+  <div class="say rv">
+    <p>我不跟他們搶魚。</p>
+    <p><strong>我換一個戰場。</strong></p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>紅海比的是：誰的話術好、誰的人脈廣、誰比較會跑。<strong>那是個人能力的競賽。</strong></p>
+    <p>而他要比的，是另一件事——</p>
+    <p><em>誰的團隊，能讓一個普通人，變成一個有戰鬥力的人。</em></p>
+    <p>因為他很早就想通了：一個人再強，也只是一個人。<br><strong>將軍手下沒有兵，就是英雄無用武之地。</strong></p>
+  </div>
+</section>
+
+<div class="qcard">
+  <blockquote class="rv">
+    <span class="mark">「</span>
+    <q>那套話術，<br>三千個人都會講。</q>
+    <span class="note">所以真正該被問的問題，<br>從來不是「BNI 好不好」。<br>而是——<br><strong class="hi">「為什麼要選擇我們這個團隊？」</strong></span>
+  </blockquote>
+</div>
+
+<!-- ══════════ 第七章 ══════════ -->
+<section id="c7">
+  <div class="chap rv">
+    <p class="no">第 七 章</p>
+    <h2>別人抄不走的東西</h2>
+    <p class="lead">話術可以抄，簡報可以抄，名單可以買。<br>只有一樣東西，抄不走。</p>
+    <div class="rule"></div>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p15.jpg" loading="lazy" alt="四個人做著同一個動作，新來的人自然跟著做">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">回到那間健身房。<br>新來的人其實不太會動。<br>但他看到旁邊四個人都在做那個動作——<b>他就跟著做了。</b></figcaption>
+  </figure>
+  <div class="say rv">
+    <p>人，是環境的產物。</p>
+    <p>你不需要一直去說服他。<br><strong>你只需要讓他站在對的環境裡。</strong></p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>他把這個叫做<em>文化驅動</em>。</p>
+    <p>不是靠一個超強的業務去衝，<strong>是整個團隊在驅動每一個人</strong>。<br>不是靠管理去壓，是靠教育去帶。</p>
+    <p>而文化這種東西，是從根開始建的——<br>所以他寧願花時間<strong>選對人</strong>，也不要花三年去改造一個不對的人。</p>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p16.jpg" loading="lazy" alt="例會現場，約三十位專業人士起立鼓掌，晨光湧入">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">早上七點。<br>三十個人，沒有人遲到。</figcaption>
+  </figure>
+  <div class="say rv think">
+    <p>這個場，<br>不是一個人撐起來的。</p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p17.jpg" loading="lazy" alt="他在白板旁授課，十幾個人專注筆記">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">而他真正的身分，其實是這個。</figcaption>
+  </figure>
+  <div class="say rv">
+    <p>我要做的，<br>是把一群普通人，<br><strong>訓練成一支有戰鬥力的團隊。</strong></p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="cmp rv">
+    <div class="wrapb">
+      <div class="row h"><div>市 場 上 的 做 法</div><div>大 樹 的 做 法</div></div>
+      <div class="row"><div>比話術、比人脈、比誰跑得勤</div><div>比團隊能不能把人練出來</div></div>
+      <div class="row"><div>靠管理與壓力推動業績</div><div>靠教育與文化驅動行為</div></div>
+      <div class="row"><div>先招人，再想辦法改造他</div><div>先選對人，再從根建立文化</div></div>
+      <div class="row"><div>個人英雄：業績靠強者扛</div><div>整隊驅動：環境讓每個人動起來</div></div>
+      <div class="row"><div>加入之後，才開始體驗</div><div>加入之前，就先感受到價值</div></div>
+      <div class="row"><div>賣一個組織的名字</div><div>培養一個企業家的能力</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="qcard">
+  <blockquote class="rv">
+    <span class="mark">「</span>
+    <q>人，是環境的產物。</q>
+    <span class="note">這就是護城河。<br>話術抄得走，名單買得到，<br><strong class="hi">文化抄不走。</strong></span>
+  </blockquote>
+</div>
+
+<!-- ══════════ 第八章 ══════════ -->
+<section id="c8">
+  <div class="chap rv">
+    <p class="no">第 八 章</p>
+    <h2>三件武器</h2>
+    <p class="lead">他要做的，是一件幾乎沒有人做的事——<br><strong class="hi">讓你在加入以前，就先感受到價值。</strong></p>
+    <div class="rule"></div>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p18.jpg" loading="lazy" alt="一整面上百張各行各業的肖像牆，他背影仰望">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">武器一：<b>一百個見證。</b><br>360 行，從販夫走卒到達官顯貴。</figcaption>
+  </figure>
+  <div class="say rv">
+    <p>你看完這一百個人之後，<br>我只問你一句話——</p>
+    <p><strong>你為什麼覺得，你不需要？</strong></p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p19.jpg" loading="lazy" alt="平板投射出發光的產業成長路徑全息圖">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">武器二：<b>AI 即時生成你這個產業的發展藍圖。</b><br>不是簡報。是<i>你的</i>那一張。</figcaption>
+  </figure>
+  <div class="say rv">
+    <p>這就是——<br><strong>你夢想開始的地方。</strong></p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p20.jpg" loading="lazy" alt="六個人圍著圓桌，真誠的笑與傾聽">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">武器三：<b>一場被設計過的「第一次美好體驗」。</b><br>例會、咖啡會，或線上會議。</figcaption>
+  </figure>
+  <div class="say rv">
+    <p>不用推銷。</p>
+    <p>你來一次，<br><strong>高意願的人自己會留下來。</strong></p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="deck rv">
+    <h3>三件武器，一個目的</h3>
+    <p class="dsub">把「說服」，換成「體驗」。</p>
+    <div class="cards">
+      <div class="card">
+        <p class="k">ONE</p>
+        <h4>一百個見證案例牆</h4>
+        <p>360 行、上百位真實企業主的故事，依產業分類。你一定會在裡面，找到一個跟你一模一樣的人。</p>
+        <span class="pull">「你為什麼覺得你不需要？」</span>
+      </div>
+      <div class="card">
+        <p class="k">TWO</p>
+        <h4>AI 產業發展藍圖</h4>
+        <p>當場輸入你的行業與現況，即時生成屬於你的成長路徑：客戶從哪來、缺什麼能力、下一步怎麼走。</p>
+        <span class="pull">「這就是你夢想開始的地方。」</span>
+      </div>
+      <div class="card">
+        <p class="k">THREE</p>
+        <h4>設計過的第一次體驗</h4>
+        <p>從被接待的那一刻到離場，每一個環節都被設計過。不推銷，只讓你親眼看見一個團隊怎麼運作。</p>
+        <span class="pull">「高意願的人，自己會留下來。」</span>
+      </div>
+    </div>
+  </div>
+  <div class="gap"></div>
+</section>
+
+<div class="qcard">
+  <blockquote class="rv">
+    <span class="mark">「</span>
+    <q>因何而來，<br>你就會為何而去。</q>
+    <span class="note">用利益吸引來的人，利益消失就走了。<br>用價值吸引來的人，<br>才會留下來變成戰友。</span>
+  </blockquote>
+</div>
+
+<!-- ══════════ 教練其人 ══════════ -->
+<section class="creed">
+  <div class="inner rv">
+    <p class="tag">關 於 帶 這 支 隊 伍 的 人</p>
+    <h3>大樹教練</h3>
+    <p class="mission">「培育人才，發揮良好的影響力，<br>促進世界更美好。」</p>
+    <div class="vals">
+      <div><div class="v">真實</div><div class="e">HONEST</div></div>
+      <div><div class="v">良善</div><div class="e">KIND</div></div>
+      <div><div class="v">包容</div><div class="e">INCLUSIVE</div></div>
+    </div>
+    <ul class="nots">
+      <li>不控制、不威脅、不貼標籤、不評斷、不用利益誘導。</li>
+      <li>先理解，再回應。永遠先看見人的本善。</li>
+      <li>假設坐在我對面的，是一個有智慧的人。</li>
+      <li>行為是果，心性是因。改心性，行為自己會變。</li>
+      <li>每個人本來就是一份禮物，我只是陪你把它打開。</li>
+      <li>你 100% 為自己的選擇負責，我 100% 尊重你的選擇。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ 終章 ══════════ -->
+<section id="c9">
+  <div class="chap rv">
+    <p class="no">終 章</p>
+    <h2>三棵樹</h2>
+    <p class="lead">2026 年底，他要建起三支全新的分會。<br>但他心裡的畫面，從來不是三個分會。</p>
+    <div class="rule"></div>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p21.jpg" loading="lazy" alt="黃昏，巨大的樹下聚集著各行各業的人">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">是一棵樹下，<br>站滿了各行各業的人。</figcaption>
+  </figure>
+  <div class="say rv">
+    <p>不能當戰友，<br>也可以當朋友。</p>
+    <cite>大樹</cite>
+  </div>
+  <div class="gap"></div>
+
+  <div class="body rv">
+    <p>故事開始的時候，他在深夜裡想要一個人聽他說話。</p>
+    <p>故事走到這裡，<strong>變成他，成為那個在聽的人。</strong></p>
+    <p>他聽一個年輕人講他繃著的創業，聽一個老闆講他撐不下去的那個月，聽一個做了二十年卻沒人問過他為什麼的師傅。</p>
+    <p>然後他做一件事——<em>陪他，把自己的禮物打開。</em></p>
+  </div>
+
+  <figure class="panel rv">
+    <img src="panels/manga/p22.jpg" loading="lazy" alt="日出，三棵年輕強壯的樹迎向光，遠方是城市">
+    <div class="scrim-t"></div><div class="scrim-b"></div>
+    <figcaption class="narr">2026。<br><b>三棵樹。</b></figcaption>
+  </figure>
+  <div class="gap"></div>
+</section>
+
+<footer style="padding-bottom:0;background:transparent"></footer>
+
+<section class="end">
+  <img src="panels/manga/p01.jpg" alt="晨光中的城市與大樹">
+  <div class="wrap">
+    <p class="big rv">大樹不是在找會員，<br>而是在培養企業家。</p>
+    <p class="small rv">讓你在加入 BNI 以前，<br>就先感受到 BNI 的價值。</p>
+    <p class="sig rv">吳 大 樹 ｜ 大 樹 教 練</p>
+  </div>
+</section>
+
+<footer>
+  <div>《大樹的答案》</div>
+  <div>本頁內容整理自四輪、逾三萬字的原始思考紀錄</div>
+  <a class="alt" href="https://www.tava-ai.com/chat/5itkirul90/index.html">→ 看另一個版本（日系寫實風）</a>
+</footer>
+
+<button id="top" aria-label="回到頂端">↑</button>
+
+<script>
+(function(){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv,.panel').forEach(function(el){ io.observe(el); });
+
+  var bar = document.getElementById('bar'), top = document.getElementById('top');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    bar.style.width = p + '%';
+    top.classList.toggle('show', window.scrollY > window.innerHeight * 1.4);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  var toc = document.getElementById('toc'), btn = document.getElementById('navbtn');
+  function setToc(open){ toc.classList.toggle('open', open); btn.textContent = open ? '關 閉' : '目 錄'; }
+  btn.addEventListener('click', function(){ setToc(!toc.classList.contains('open')); });
+  toc.addEventListener('click', function(e){ if(e.target.closest('a') || e.target === toc) setToc(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setToc(false); });
+})();
+</script>
+</body>
+</html>
